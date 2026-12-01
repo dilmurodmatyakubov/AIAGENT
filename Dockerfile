@@ -6,10 +6,7 @@ WORKDIR /app
 
 # Copy requirements.txt and install dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir .
-
-# Copy app.py into the container
-COPY app.py .
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Expose TCP port 5000
 EXPOSE 5000
