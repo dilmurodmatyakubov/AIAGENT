@@ -48,7 +48,7 @@ def index():
 @app.route('/', methods=['POST'])
 def add_student():
     try:
-        name = request.form['name']
+        name = request.form['name'].strip()
         grade = int(request.form['grade'])
         if not name:
             return "Error: Name cannot be empty", 400
