@@ -39,8 +39,8 @@ def index():
                     <p>Highest Grade: {{ calculate_highest_grade(students) }}</p>
                     <p>Registered Students: {{ count_students(students) }}</p>
                 {% else %}
-                    <p>No students registered.</p>
-                    <p>0 registered students.</p>
+                    <p>No students registered</p>
+                    <p>0 registered students</p>
                 {% endif %}
             </body>
             </html>
@@ -55,16 +55,16 @@ def add_student():
 
 def calculate_average_grade(students):
     if not students:
-        return "No students registered."
+        return "0"
     total_grade = sum(student['grade'] for student in students)
     average_grade = total_grade / len(students)
     return average_grade
 
 def calculate_highest_grade(students):
     if not students:
-        return "No students registered."
+        return None
     highest_grade = max(student['grade'] for student in students)
-    return highest_grade
+    return students[students.index({'grade': highest_grade})]
 
 def count_students(students):
     return len(students)
