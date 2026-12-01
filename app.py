@@ -6,6 +6,13 @@ students = []
 
 @app.route('/')
 def index():
+    if not students:
+        return "No students registered."
+    
+    average_grade = calculate_average_grade(students)
+    highest_grade = calculate_highest_grade(students)
+    registered_students = len(students)
+    
     return render_template_string('''
         <!DOCTYPE html>
         <html>
@@ -33,6 +40,9 @@ def index():
                 </tr>
                 {% endfor %}
             </table>
+            <p>Average Grade: {{ average_grade }}</p>
+            <p>Highest Grade: {{ highest_grade }}</p>
+            <p>Registered Students: {{ registered_students }}</p>
         </body>
         </html>
     ''')
@@ -44,24 +54,18 @@ def add_student():
     students.append({'name': name, 'grade': grade})
     return redirect('/')
 
-@app.route('/average_grade')
-def average_grade():
+def calculate_average_grade(students):
     if not students:
         return "No students registered."
     total_grade = sum(student['grade'] for student in students)
     average_grade = total_grade / len(students)
-    return f"Average Grade: {average_grade:.2f}"
+    return average_grade
 
-@app.route('/highest_grade')
-def highest_grade():
+def calculate_highest_grade(students):
     if not students:
         return "No students registered."
     highest_grade = max(student['grade'] for student in students)
-    return f"Highest Grade: {highest_grade}"
-
-@app.route('/registered_students')
-def registered_students():
-    return f"Registered Students: {len(students)}"
+    return highest_grade
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
