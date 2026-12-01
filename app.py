@@ -63,8 +63,8 @@ def calculate_average_grade(students):
 def calculate_highest_grade(students):
     if not students:
         return None
-    highest_grade = max(student['grade'] for student in students)
-    return students[students.index({'grade': highest_grade})]
+    highest_grade = max(students, key=lambda student: student['grade'])
+    return highest_grade
 
 def count_students(students):
     return len(students)
