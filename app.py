@@ -4,8 +4,7 @@ app = Flask(__name__)
 
 students = []
 
-@app.route('/')
-def index():
+def render_main_page(students):
     return render_template_string('''
         <!DOCTYPE html>
         <html>
@@ -45,6 +44,10 @@ def index():
         </html>
     ''')
 
+@app.route('/')
+def index():
+    return render_main_page(students)
+
 @app.route('/', methods=['POST'])
 def add_student():
     try:
@@ -57,7 +60,7 @@ def add_student():
         students.append({'name': name, 'grade': grade})
         return redirect('/')
     except ValueError:
-        return "Error: Invalid grade", 400
+        return render_main_page(students), 400
 
 def calculate_average_grade(students):
     if not students:
