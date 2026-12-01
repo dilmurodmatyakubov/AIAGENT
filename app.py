@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 students = []
 
-def render_main_page(students):
+def render_main_page(students, error_message=None):
     return render_template_string('''
         <!DOCTYPE html>
         <html>
@@ -42,7 +42,7 @@ def render_main_page(students):
             {% endif %}
         </body>
         </html>
-    ''')
+    ''', students=students, calculate_average_grade=calculate_average_grade, calculate_highest_grade=calculate_highest_grade, count_students=count_students, error_message=error_message)
 
 @app.route('/')
 def index():
@@ -54,13 +54,13 @@ def add_student():
         name = request.form['name'].strip()
         grade = int(request.form['grade'])
         if not name:
-            return "Error: Name cannot be empty", 400
+            return render_main_page(students, "Name cannot be empty"), 400
         if grade < 0 or grade > 100:
-            return "Error: Grade must be between 0 and 100", 400
+            return render_main_page(students, "Grade must be between 0 and 100"), 400
         students.append({'name': name, 'grade': grade})
         return redirect('/')
     except ValueError:
-        return render_main_page(students), 400
+        return render_main_page(students, "Grade must be an integer"), 400
 
 def calculate_average_grade(students):
     if not students:
