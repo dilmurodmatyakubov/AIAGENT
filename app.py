@@ -7,45 +7,44 @@ students = []
 @app.route('/')
 def index():
     if not students:
-        return "No students registered."
-    
-    average_grade = calculate_average_grade(students)
-    highest_grade = calculate_highest_grade(students)
-    registered_students = len(students)
-    
-    return render_template_string('''
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>Student Grades</title>
-        </head>
-        <body>
-            <h1>Student Grades</h1>
-            <form method="post">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name"><br><br>
-                <label for="grade">Grade:</label>
-                <input type="number" id="grade" name="grade"><br><br>
-                <input type="submit" value="Add Student">
-            </form>
-            <table border="1">
-                <tr>
-                    <th>Name</th>
-                    <th>Grade</th>
-                </tr>
-                {% for student in students %}
-                <tr>
-                    <td>{{ student['name'] }}</td>
-                    <td>{{ student['grade'] }}</td>
-                </tr>
-                {% endfor %}
-            </table>
-            <p>Average Grade: {{ average_grade }}</p>
-            <p>Highest Grade: {{ highest_grade }}</p>
-            <p>Registered Students: {{ registered_students }}</p>
-        </body>
-        </html>
-    ''')
+        return render_template_string('''
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Student Grades</title>
+            </head>
+            <body>
+                <h1>Student Grades</h1>
+                <form method="post">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name"><br><br>
+                    <label for="grade">Grade:</label>
+                    <input type="number" id="grade" name="grade"><br><br>
+                    <input type="submit" value="Add Student">
+                </form>
+                <table border="1">
+                    <tr>
+                        <th>Name</th>
+                        <th>Grade</th>
+                    </tr>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student['name'] }}</td>
+                        <td>{{ student['grade'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                {% if students %}
+                    <p>Average Grade: {{ calculate_average_grade(students) }}</p>
+                    <p>Highest Grade: {{ calculate_highest_grade(students) }}</p>
+                    <p>Registered Students: {{ count_students(students) }}</p>
+                {% else %}
+                    <p>No students registered.</p>
+                    <p>0 registered students.</p>
+                {% endif %}
+            </body>
+            </html>
+        ''')
 
 @app.route('/', methods=['POST'])
 def add_student():
@@ -66,6 +65,9 @@ def calculate_highest_grade(students):
         return "No students registered."
     highest_grade = max(student['grade'] for student in students)
     return highest_grade
+
+def count_students(students):
+    return len(students)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
