@@ -13,6 +13,9 @@ def render_main_page(students, error_message=None):
         </head>
         <body>
             <h1>Student Grades</h1>
+            {% if error_message %}
+                <p style="color: red;">{{ error_message }}</p>
+            {% endif %}
             <form method="post">
                 <label for="name">Name:</label>
                 <input type="text" id="name" name="name"><br><br>
@@ -73,7 +76,7 @@ def calculate_highest_grade(students):
     if not students:
         return None
     highest_grade = max(students, key=lambda student: student['grade'])
-    return highest_grade
+    return highest_grade['name'], highest_grade['grade']
 
 def count_students(students):
     return len(students)
